@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Humaim Akhter's Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: #333;
+      transition: all 0.3s ease;
+    }
+    .dark-mode {
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      color: #ecf0f1;
+    }
+    header {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .project-card {
+      transform: translateY(0);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    .nav-link {
+      position: relative;
+      overflow: hidden;
+    }
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #0077ff;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::before {
+      width: 100%;
+    }
+    #theme-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+    #theme-toggle:hover {
+      transform: rotate(45deg);
+    }
+    footer {
+      background: rgba(0, 0, 0, 0.8);
+      color: #ecf0f1;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+    .animated-fade-in {
+      animation: fadeIn 1s ease-in;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-image img {
+      border-radius: 10px;
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body class="animated-fade-in">
+  <!-- Header / Navbar -->
+  <header class="p-4 flex justify-between items-center sticky top-0 z-10">
+    <h1 class="text-2xl font-bold text-gray-800">Humaim Akhter</h1>
+    <nav class="flex items-center space-x-4">
+      <a href="#about" class="nav-link text-blue-600 hover:text-blue-800">About</a>
+      <a href="#projects" class="nav-link text-blue-600 hover:text-blue-800">Projects</a>
+      <a href="#skills" class="nav-link text-blue-600 hover:text-blue-800">Skills</a>
+      <a href="#contact" class="nav-link text-blue-600 hover:text-blue-800">Contact</a>
+      <button id="theme-toggle" class="dark:text-yellow-400">🌙</button>
+    </nav>
+  </header>
+
+  <!-- Hero Section with Image -->
+  <section class="hero-section py-12 bg-gradient-to-r from-blue-400 to-purple-500 text-white text-center">
+    <div class="container mx-auto px-4">
+      <div class="hero-image mb-6">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80" alt="Vibrant cityscape at sunset" />
+      </div>
+      <h2 class="text-4xl font-extrabold mb-4">Welcome to My Portfolio</h2>
+      <p class="text-xl">Computer Engineering Student | Passionate about AI, ML, and Web Development</p>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-12 bg-white">
+    <div class="container mx-auto px-4 max-w-3xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-6 text-gray-800">About Me</h2>
+      <p class="text-lg text-gray-700 leading-relaxed mb-4">
+        Hello! I'm Humaim Akhter, a computer engineering student pursuing my Bachelor's degree from <strong>The University of Lahore</strong>. I am passionate about Artificial Intelligence, Machine Learning, and full-stack web development. My journey in tech has equipped me with skills in building innovative solutions that bridge the gap between complex algorithms and user-friendly interfaces.
+      </p>
+      <p class="text-lg text-gray-700 leading-relaxed mb-4">
+        Currently, I am an undergraduate in my 7th semester with a GPA of <strong>3.58 out of 4</strong>.
+      </p>
+      <p class="text-lg text-gray-700 leading-relaxed mb-4">
+        I have gained practical experience working for 3 months at <strong>Abacus Consulting Co</strong> and 1 month at <strong>Logic Enabler</strong>, where I worked on <em>Webflow101</em>.
+      </p>
+      <p class="text-lg text-gray-700 leading-relaxed">
+        When I'm not coding, you'll find me exploring new technologies, contributing to open-source projects, or experimenting with creative coding projects. I'm always eager to learn and collaborate on exciting ventures.
+      </p>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-12 bg-gray-100">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">My Projects</h2>
+      <div class="project-list grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="project-list">
+        <!-- JS will inject projects here -->
+      </div>
+    </div>
+  </section>
+
+   <!-- Skills Section -->
+   <section id="skills" class="py-12 bg-white">
+    <div class="container mx-auto px-4 max-w-4xl">
+      <h2 class="text-3xl font-bold text-center mb-6 text-gray-800">Skills</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        
+        <!-- JavaScript -->
+        <div class="text-center">
+          <img src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" alt="JavaScript icon" class="mx-auto h-16" />
+          <p class="mt-2 font-semibold">JavaScript</p>
+        </div>
+
+        <!-- Python -->
+        <div class="text-center">
+          <img src="https://cdn-icons-png.flaticon.com/512/5968/5968350.png" alt="Python icon" class="mx-auto h-16" />
+          <p class="mt-2 font-semibold">Python</p>
+        </div>
+
+        <!-- HTML & CSS -->
+        <div class="text-center">
+          <img src="https://cdn-icons-png.flaticon.com/512/732/732190.png" alt="HTML icon" class="mx-auto h-16" />
+          <p class="mt-2 font-semibold">HTML & CSS</p>
+        </div>
+
+        <!-- Machine Learning -->
+        <div class="text-center">
+          <img src="https://cdn-icons-png.flaticon.com/512/919/919836.png" alt="Machine Learning icon" class="mx-auto h-16" />
+          <p class="mt-2 font-semibold">Machine Learning</p>
+        </div>
+
+        <!-- C++ -->
+        <div class="text-center">
+          <img src="https://cdn-icons-png.flaticon.com/512/6132/6132222.png" alt="C++ icon" class="mx-auto h-16" />
+          <p class="mt-2 font-semibold">C++</p>
+        </div>
+
+        <!-- Java -->
+        <div class="text-center">
+          <img src="https://cdn-icons-png.flaticon.com/512/5968/5968282.png" alt="Java icon" class="mx-auto h-16" />
+          <p class="mt-2 font-semibold">Java</p>
+        </div>
+
+        <!-- PHP -->
+        <div class="text-center">
+          <img src="https://cdn-icons-png.flaticon.com/512/5968/5968332.png" alt="PHP icon" class="mx-auto h-16" />
+          <p class="mt-2 font-semibold">PHP</p>
+        </div>
+
+      </div>
+      <p class="text-center mt-6 text-gray-700">
+        Continuously expanding my expertise in emerging technologies.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-12 bg-gray-100">
+    <div class="container mx-auto px-4 max-w-4xl">
+      <h2 class="text-3xl font-bold text-center mb-6 text-gray-800">Get In Touch</h2>
+      <p class="text-center mb-6 text-gray-700">
+        You can email me directly at 
+        <a href="mailto:humaimakhter111@gmail.com" class="text-blue-600 hover:underline">humaimakhter111@gmail.com</a>
+      </p>
+      <div class="text-center mb-8">
+        <a href="humaim8cv[1].pdf" download class="inline-block bg-green-500 text-white px-6 py-3 rounded-md hover:bg-green-600 transition">
+          Download My CV
+        </a>
+      </div>
+      <form id="contact-form" action="https://formspree.io/f/mgvllrrq" method="POST" class="bg-white p-6 rounded-lg shadow-md max-w-xl mx-auto">
+        <div class="mb-4">
+          <input type="text" name="name" placeholder="Your Name" required class="w-full p-3 border rounded-md" />
+        </div>
+        <div class="mb-4">
+          <input type="email" name="email" placeholder="Your Email" required class="w-full p-3 border rounded-md" />
+        </div>
+        <div class="mb-4">
+          <textarea name="message" placeholder="Your Message" required class="w-full p-3 border rounded-md resize-none"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-blue-500 text-white p-3 rounded-md hover:bg-blue-600 transition">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Humaim Akhter | Portfolio | All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const themeToggleBtn = document.getElementById("theme-toggle");
+      const body = document.body;
+      const header = document.querySelector("header");
+      const isDark = localStorage.getItem("theme") === "dark";
+
+      if (isDark) {
+        body.classList.add("dark-mode");
+        header.classList.add("dark");
+        themeToggleBtn.textContent = "☀️";
+      }
+
+      themeToggleBtn.addEventListener("click", () => {
+        body.classList.toggle("dark-mode");
+        header.classList.toggle("dark");
+        const isDarkMode = body.classList.contains("dark-mode");
+        themeToggleBtn.textContent = isDarkMode ? "☀️" : "🌙";
+        localStorage.setItem("theme", isDarkMode ? "dark" : "light");
+      });
+
+      const projects = [
+        {
+          title: "Company Management System",
+          description: "A Java-based system to manage company operations including employee and project management.",
+          image: "https://cdn-icons-png.flaticon.com/512/1995/1995574.png",
+          alt: "Company management system interface with Java code snippets and dashboard visuals"
+        },
+        {
+          title: "Snake Game",
+          description: "Classic snake game implemented in C++ with smooth controls and increasing difficulty.",
+          image: "https://cdn-icons-png.flaticon.com/512/616/616408.png",
+          alt: "Screenshot of snake game with pixelated snake and food on a grid background"
+        },
+        {
+          title: "User    Authentication System",
+          description: "Secure user authentication system built with Python for login, registration, and password management.",
+          image: "https://cdn-icons-png.flaticon.com/512/3064/3064155.png",
+          alt: "Login screen with username and password fields and security icons"
+        },
+        {
+          title: "Student Management System (Console App)",
+          description: "Python console application to manage student records, grades, and attendance.",
+          image: "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+          alt: "Console window showing student management commands and data"
+        },
+        {
+          title: "Travel Blog Website",
+          description: "A responsive travel blog website built with HTML, CSS, JavaScript, and PHP.",
+          image: "https://cdn-icons-png.flaticon.com/512/1006/1006771.png",
+          alt: "Travel blog website screenshot with scenic images and blog posts"
+        },
+        {
+          title: "Image Classification System",
+          description: "A TensorFlow-powered image classification system integrated into a website.",
+          image: "https://cdn-icons-png.flaticon.com/512/4144/4144767.png",
+          alt: "Image classification system interface with sample images and classification results"
+        }
+      ];
+
+      const projectList = document.getElementById("project-list");
+      projects.forEach(project => {
+        const card = document.createElement("div");
+        card.className = "project-card bg-white p-4 rounded-lg shadow-md";
+        card.innerHTML = `
+          <img src="${project.image}" alt="${project.alt}" class="w-full h-48 object-contain rounded-md mb-4" />
+          <h3 class="text-xl font-semibold mb-2">${project.title}</h3>
+          <p class="text-gray-700">${project.description}</p>
+        `;
+        projectList.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>
